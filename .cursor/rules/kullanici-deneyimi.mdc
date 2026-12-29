@@ -1,0 +1,23 @@
+---
+description: DrivePulse UX kuralları — tek dokunuşla AI Tercüman, üç kartlı sonuç ve Türkçe geri bildirim
+alwaysApply: true
+---
+
+# Kullanıcı Deneyimi
+
+- AI Tercüman ana sayfadan tek dokunuşla açılır. Arıza anında kullanıcı menüde kaybolmaz.
+- Teşhis sonucu üç karttır, teknik jargonla değil sade Türkçe ile yazılır:
+  1. Aciliyet: Yeşil (güvenli), Sarı (dikkat), Kırmızı (hemen dur).
+  2. Ne anlama geldiği.
+  3. Hemen ne yapılması gerektiği.
+- Aktif rezervasyon kartında "Bu araç için AI Arıza Tercümanını başlat" kısayolu vardır; marka, model ve lastik basıncı (PSI) otomatik taşınır.
+- Her ağ isteğinde skeleton vardır. Hata metni kullanıcıyı suçlamaz; neyin olduğu ve sonraki adım yazılır.
+- Dolu gün, geçmiş tarih ve geçersiz kart gibi uç durumlar seçilemez; nedeni ekranda görünür.
+
+```tsx
+// Yanlış
+<Text>Error: 500 PGRST</Text>
+
+// Doğru
+<Text>Teşhis şu an alınamadı. Bağlantını kontrol edip yeniden dene.</Text>
+```

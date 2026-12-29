@@ -1,0 +1,20 @@
+---
+description: DrivePulse performans kuralları — liste sanallaştırma, görsel önbellek ve AI sıkıştırma
+alwaysApply: true
+---
+
+# Performans ve Hız
+
+- Araç listelerinde `ScrollView` kullanılmaz. Liste `@shopify/flash-list` veya `windowSize` ayarlı `FlatList` olur.
+- Araç görselleri `expo-image` ile yüklenir; `cachePolicy` açık bırakılır.
+- Arama kutusunda debounce vardır. Her tuş vuruşu Supabase sorgusu tetiklemez.
+- Gemini'ye giden gösterge fotoğrafı istemcide sıkıştırılır: en fazla `1024px` genişlik, `%80` JPEG (`expo-image-manipulator`).
+- Ses kaydı gönderilmeden önce boyut kontrolünden geçer. Kullanıcı AI yanıtını beklerken skeleton gösterilir, istek iptal edilebilir olmalıdır.
+
+```tsx
+// Yanlış: tüm liste tek seferde çizilir
+<ScrollView>{cars.map((car) => <CarCard key={car.id} car={car} />)}</ScrollView>
+
+// Doğru: sanallaştırılmış liste
+<FlashList data={cars} renderItem={renderCar} estimatedItemSize={280} />
+```

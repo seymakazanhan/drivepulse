@@ -1,0 +1,10 @@
+export const LISTING_LOAD_ERROR = "İlanların şu an alınamadı. Bağlantını kontrol edip yeniden dene.";
+export const LISTING_SAVE_ERROR = "İlan şu an kaydedilemedi. Bilgileri kontrol edip yeniden dene.";
+export const LISTING_PHOTO_DENIED = "Fotoğraf için galeri veya kamera izni gerekli. İzni açıp yeniden dene.";
+export const LISTING_PHOTO_INVALID = "Bu fotoğraf okunamadı. Başka bir kare seçip yeniden dene.";
+export const LISTING_PHOTO_LIMIT = "En fazla üç fotoğraf ekleyebilirsin.";
+export const LISTING_AUTH = "İlan vermek için giriş yapman gerekir.";
+export const LISTING_DELETE_BLOCKED = "Bu aracın rezervasyonu var. Önce kayıtları kapat.";
+export const LISTING_BULK_EMPTY = "Önce galeri listesini yapıştır veya CSV seç.";
+export const LISTING_BULK_PHOTOS = "Onaya göndermeden her araca en az bir fotoğraf ekle.";
+export const LISTING_BULK_PARTIAL = "Bazı araçlar kaydedilemedi. Listeyi kontrol edip yeniden dene.";

@@ -1,0 +1,22 @@
+---
+description: DrivePulse güvenlik kuralları — gizli anahtarlar, RLS ve girdi doğrulama
+alwaysApply: true
+---
+
+# Güvenlik
+
+- `GEMINI_API_KEY`, `SUPABASE_ANON_KEY` ve `GOOGLE_MAPS_API_KEY` istemci koduna yazılmaz. Hassas AI ve harita çağrıları Supabase Edge Functions üzerinden gider.
+- İstemci yalnızca `.env` içindeki anon anahtarı okur. `.env` repoya eklenmez.
+- `profiles`, `bookings`, `favorites` ve `ai_diagnostics` tablolarında RLS açıktır. Sorgu `auth.uid()` ile kullanıcının kendi satırına kilitlenir. `cars` yalnız SELECT için herkese açıktır.
+- Form, kamera görseli ve ses kaydı işlenmeden önce Zod ile format ve boyut kontrolünden geçer.
+- Kart numarası veritabanına yazılmaz. Ödeme adımı simülasyondur.
+
+```ts
+// Yanlış: anahtar kaynak kodda
+const gemini = new GoogleGenerativeAI("AIza...");
+
+// Doğru: anahtar Edge Function içinde kalır
+const { data, error } = await supabase.functions.invoke("diagnose-light", {
+  body: { imageBase64, carId },
+});
+```

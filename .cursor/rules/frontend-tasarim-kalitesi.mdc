@@ -1,0 +1,27 @@
+---
+description: DrivePulse arayüz kuralları — koyu otomotiv teması, cam kartlar ve Lucide ikonlar
+alwaysApply: true
+---
+
+# Front-End Tasarım Kalitesi
+
+- Varsayılan tema koyudur. Renkler `tailwind.config.js` token'larından gelir, ekrana sabit hex yazılmaz.
+  - Arka plan `#0B1528`, yüzey `#14223D`, input `#0E1A30`, kenarlık `#233658`, input kenarlığı `#233658`.
+  - Mercan turuncusu vurgu `#FF7052`, hover `#E55A3D`, vurgu üstü metin `#FFFFFF`. Yumuşak mavi ikincil `#8AB4F8`. Ana metin `#F1F5F9`, yardımcı metin `#9FB3CE`.
+- Başlıklar `Plus Jakarta Sans`, gövde metni `Inter`.
+- Ana başlıklar `#F1F5F9` kalır. Araç fiyatları yumuşak mavi `#8AB4F8` ile vurgulanır. Uzun paragraflar `#F1F5F9` veya `#9FB3CE` olur.
+- Mercan turuncusu yalnız Kirala / Rezervasyon Yap butonları, indirim etiketleri ve aktif adım göstergelerinde kullanılır.
+- Kartlar `GlassCard` kullanır: `border-slate-800`, `rounded-xl`, hover kenarlığı yumuşak mavi, `8px` boşluk grid'i.
+- Ana aksiyon butonları mercan zemin, beyaz kalın metin ve hover `#E55A3D` kullanır.
+- Input odak kenarlığı yumuşak mavidir.
+- Geçiş ve basma animasyonları `react-native-reanimated` ile yapılır.
+- İkonlar yalnızca `lucide-react-native` olur. Başka ikon seti eklenmez.
+- Yeni ekran, gece laciverti zemin, ince mavi-lacivert kenarlık, yumuşak mavi detay ve mercan aksiyon ile durmalıdır.
+
+```tsx
+// Yanlış
+<View style={{ backgroundColor: "#ffffff", padding: 13 }} />
+
+// Doğru
+<GlassCard className="border border-slate-800 bg-surface p-4" />
+```

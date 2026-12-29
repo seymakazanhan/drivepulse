@@ -1,0 +1,2 @@
+-- Örnek filo supabase/migrations/20251216120200_seed_cars.sql içine alındı.
+-- db reset bu dosyayı da çalıştırır; ikinci kez veri basmamak için boş bırakıldı.

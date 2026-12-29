@@ -1,0 +1,78 @@
+{
+  "expo": {
+    "name": "DrivePulse",
+    "slug": "drivepulse",
+    "scheme": "drivepulse",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0B1528"
+    },
+    "ios": {
+      "bundleIdentifier": "com.drivepulse.app",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "En yakın çözüm noktasını bulmak için konumuna ihtiyaç var.",
+        "LSApplicationQueriesSchemes": ["comgooglemaps", "maps"]
+      }
+    },
+    "android": {
+      "package": "com.drivepulse.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0B1528"
+      },
+      "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION"]
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png",
+      "backgroundColor": "#0B1528"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-asset",
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Gösterge ışığını veya ehliyetini kadraja alabilmek için kameraya erişim gerekir.",
+          "microphonePermission": "Motor sesini kaydedebilmek için mikrofona erişim gerekir.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Galerindeki gösterge veya ehliyet fotoğrafını seçebilmek için fotoğraflara erişim gerekir."
+        }
+      ],
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Motor sesini kaydedebilmek için mikrofona erişim gerekir."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0B1528",
+          "image": "./assets/splash-icon.png",
+          "resizeMode": "contain",
+          "imageWidth": 180
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "En yakın çözüm noktasını bulmak için konumuna ihtiyaç var."
+        }
+      ]
+    ]
+  }
+}
