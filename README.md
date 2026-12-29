@@ -5,6 +5,7 @@ DrivePulse, araç kiralama ile yolculuk sırasındaki arıza anını aynı uygul
 Ayrıntılı kullanım için:
 - **[Kullanma Kılavuzu (PDF)](docs/KULLANMA_KILAVUZU.pdf)**
 - [Kullanma Kılavuzu (Markdown)](docs/KULLANMA_KILAVUZU.md)
+- [Proje makalesi](drivepulse_proje_makalesi.md)
 
 ## Özellikler
 
